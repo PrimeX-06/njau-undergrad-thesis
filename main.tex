@@ -1,0 +1,186 @@
+% 从这里开始：在 \njausetup 中填写封面信息，再依次替换中英文摘要、正文章节和文末材料。
+% 农、理、工科毕业论文一般不少于 1.5 万字；毕业设计的字数由导师和学院（系）把关。院系另有规定时，以院系规定为准。
+% 论文原则上用规范简化汉字撰写。因专业或课题需要改用其他语言，应在开题前向学院申请，获批后报教务处备案。
+% 在本文件所在目录运行 latexmk -xelatex main.tex，目录、文献和交叉引用会一并更新。
+% 默认采用打印版式和顺序编码引用。若需切换，以下三行任选一行替换当前的 \documentclass。
+% \documentclass[written]{njau-thesis}            % 采用书面要求中的页眉、页脚边距和英文摘要标题字号
+% \documentclass[authoryear]{njau-thesis}         % 文献引用显示著者和出版年
+% \documentclass[written,authoryear]{njau-thesis} % 同时启用两项
+\documentclass{njau-thesis}
+\njausetup{
+  % 题目应准确概括核心内容，避免生僻缩写。中文题目一般不宜超过 36 字（含标点），外文题目一般不宜超过 12 个实词。
+  % title 同时用于封面和中文摘要。长题目可启用下一行，用 \\ 指定封面折行位置。
+  % cover-title = {我的答辩时间\\被谁用掉了？},
+  title       = {我的答辩时间被谁用掉了？},
+  title-en    = {Who Used Up My Three Minutes?},
+  % 姓名、学号、学院、专业和指导教师均为必填；学院写全称，专业写标准名称全称。
+  author      = {赛罗奥特曼},
+  student-id  = {114514},
+  college     = {光之国},
+  major       = {终极赛罗警备队},
+  % supervisor 填导师姓名，rank 填职称；日期按年-月-日填写，月和日各占两位。
+  supervisor  = {雷欧奥特曼},
+  rank        = {格斗之王},
+  date        = {2027-04-01}
+}
+\begin{document}
+% 以下三行依次生成封面、声明和目录。目录条目及页码取自后面的章节标题。
+\makecover
+% 定稿时，学生和导师须在声明及授权书各自的签名栏亲笔签名、填写日期，不得留空。
+\makedeclaration
+% 2021 年参考模板将目录放在摘要前；试行规范列在英文摘要后。采用后者时，将下一行移到 \end{enabstract} 之后。
+% 调整顺序后还需核对前置页罗马页码的连续性：当前类会在目录和中文摘要起页时分别重置页码。
+\tableofcontents
+
+% 中文摘要一般约 400 字，须能独立阅读：简述研究目的、内容、方法、主要成果和结论，不放图表或注释。
+% 用其他语言撰写全文时，须另附不少于 2500 字的简化汉字详细摘要，一并接受学术规范审查和答辩评估。
+% 英文论文参加校级或省级毕业论文（设计）评优时，须同时提供全文中文译本。
+% 关键词一般选 3–5 个反映主题的名词；\keywords 中用半角逗号分隔，末项不加标点。
+\begin{cnabstract}
+  光之国本科答辩限时三分钟。首次彩排，本人刚说到“研究背景”，胸前红灯就亮了。答辩秘书在记录表上勾选“陈述完毕”。本人对“完毕”无异议，对“陈述”二字申请复核。
+
+  本研究保留同一位学生、同一件训练背心和同一份讲稿，只改变导师介绍学生所用的时间。导师分别讲零秒、六十秒和一百八十秒，学生在亮灯前分别获准发言一百八十秒、一百二十秒和零秒。第三轮录像尤其清楚：学生全程闭嘴，仍按时完成了一次超时答辩。逐帧回看发现，训练背心从进门开始计时，答辩规程则从学生开口开始计时。末轮改用桌面秒表，学生顺利讲完。原记录表中“超时原因”一栏只有“语速过慢”和“内容过多”两项，秘书用尺子添了第三个方框，填入“来早了”。
+  \keywords{答辩计时,训练背心,导师简介,沉默样本}
+\end{cnabstract}
+
+% 英文摘要以约 300 个实词为宜；摘要和关键词均与中文对应，英文关键词用小写。
+\begin{enabstract}
+  At the first rehearsal of my three-minute thesis defence, the red lamp on my chest came on halfway through the words ``research background.'' The secretary ticked the box marked ``presentation complete.'' I requested a review of the word ``presentation.''
+
+  My supervisor introduced me for zero, sixty and one hundred and eighty seconds in three successive trials. That left me one hundred and eighty, one hundred and twenty and zero seconds at the microphone. In the last trial I exceeded my speaking allowance without opening my mouth. Video showed that my training vest started its clock when I entered the room. The examination rules gave me three minutes from my first word. A separate stopwatch settled the matter at the final rehearsal. My supervisor kept his full introduction. I got to use all three minutes. The secretary amended the list of possible causes of an overrun to include ``arrived too early.''
+  \keywords{oral examination, timing error, training vest, silent candidate}
+\end{enabstract}
+
+% 用 \chapter、\section 分章分节，需要第三级标题时用 \subsection{标题}。正文各级标题宜简短，不用标点。
+\mainmatter
+% 正文一般从绪论开始：交代研究背景、拟解决的问题、实用价值和理论意义。
+% 文献综述应回顾并分析国内外研究进展，篇幅不宜超过实验部分。
+\chapter{一名学生如何坐实超时}
+\section{关于“究”字去向的申诉}
+第一次彩排的录音里，我说了八个半字：“各位老师好。我的研……”随后是一阵掌声。“各位老师好”五个字，“我的”两个字，“研”一个字。剩下的半个“究”是我坚持要算的，舌头已经摆好了。
+
+我起初怀疑自己的语速。雷欧让我把这句话再念一遍，他掐表，三秒。我又用答辩时那种谦虚谨慎、力求让最后一排老师也听清的语气念了一遍，四秒。还差两分五十六秒。秘书调出当天的记录，指给我看：“红灯亮，学生停，五位老师都签了字。你要申诉哪一项？”我说想看看五位老师在我说“各位老师好”以前干些什么。
+
+\section{答辩室临时借用了一盏灯}
+事情要从一对七号电池说起。答辩室的计时器缺两节，遥控器里恰好有两节。秘书换过去，计时器亮了，投影停在“欢迎各位专家莅临指导”。秘书把电池换回来，看了一眼我胸前的灯。于是我在设备借用单上签了两次：一次签在“经手人”，一次签在“借出设备”。归还日期填的是答辩结束当天，我当时觉得很合理。
+
+我穿的是警备队的训练背心。跨过训练室门口的感应条，绿灯亮；满三分钟，红灯闪。为了彩排，工作人员连感应条也借来了，端端正正铺在答辩室门口。秘书交代诸位老师：“看见他胸口变红就鼓掌。”这句话在整个研究期间得到了极其严格的执行。
+
+% 材料与方法：按课题需要交代试验材料、计算方法、实验设置和测试方法。
+\chapter{材料、方法和一摞参考文献}
+\section{镜头高度的文献依据}
+% \cite{wei2014dichan} 引用 references.bib 里同名的条目。合引多条时把键名用半角逗号隔开。
+% 正文中的字、词或短语需要解释时，可在相应位置用 \footnote{说明文字} 作注。
+要复核那半个“究”，录像里得同时看见门槛、我的胸口和雷欧的嘴。手机搁在桌面上试拍了一段，画面正中只有导师的皮带扣，音质倒是很好。我们就在答辩室的还书车里找东西垫手机。
+
+底下先放《地产狂人许家印：恒大帝国成长路线图》\cite{wei2014dichan}和《娃哈哈之父宗庆后：这个首富没有秘密》\cite{zhang2011wahaha}。到这层能看见话筒。再垫《希拉里：为总统而生》\cite{halper2016xilali}和《化作红宝石的心血：哈梅内伊回忆录》\cite{khamenei2023huazuo}，能看见胸灯。第五本《我心我佛》\cite{shi2008woxinwofo}放上去，雷欧的下巴终于入镜。他试着说了句“我简单介绍一下”，画面和声音完全对得上，可以作为证据。
+
+手机两侧各放一本书作挡块。左边《曼巴精神：科比自传》\cite{bryant2021manba}，右边《邹市明的理财之道》\cite{zou_nd_lical}。第八本《毕福剑的说话之道》\cite{zhang2014bifujian}由雷欧拿着，夹他的发言提纲。秘书来收参考文献使用情况表，我据实填报：“五本垫高，两本防滑，一本延长导师发言。”雷欧借走我的笔，把最后一项改成了“口头交流”。
+
+\section{控制变量}
+每轮开始前将背心复位，我跨过感应条，站到话筒前。第一轮雷欧直接递话筒；第二轮他读六十秒简介；第三轮他读足三分钟。秘书在胸灯第一次闪红时举手，全场鼓掌。我始终拿同一份三分钟讲稿，按照墙钟练过，最后一个字恰好落在第三分钟。为免掌声混入学生陈述，掌声按单独音轨登记。为免导师混入学生陈述，导师也按单独音轨登记。后一项花的硬盘更多。
+
+我在实验记录末尾预留了一栏“学生临场发挥”。雷欧建议暂时用铅笔填，说这项未必用得上。
+
+% 结果与讨论：用文字、图表或公式呈现整理后的结果，分析其含义并归纳结论。
+\chapter{结果：全程沉默的超时者}
+\section{导师每讲一秒，学生少讲一秒}
+记从进门到导师递话筒的时间为 $L$，单位为秒。进门后第 180 秒亮红灯，按“见红即停”的约定，我在灯亮前可用的话筒时间为
+% equation 自动编号。给公式一个唯一的 \label，再在行文中用 \eqref{eq:time} 得到带括号的编号。
+\begin{equation}
+  T = \max\{0,180 - L\}.\label{eq:time}
+\end{equation}
+取最大值有实际用途。导师的提纲背面还有字。即使他翻过去，学校也很难要求我退还负数秒的发言。
+
+% 表题放在表格上方。\bicaption 的两个参数依次为中文、英文题名，紧接着的 \label 供 \ref 引用。
+\begin{table}[htbp]
+  \centering
+  \bicaption{三轮彩排的话筒交接记录}{Handover of the microphone in three rehearsals}\label{tab:trials}
+  % 列格式 l 和 r 分别表示左、右对齐。每行用 & 分列，用 \\ 结束；\tablehead 设置表头字体。
+  % 表内默认五号字。宽表需要小五号时，取消下一行的注释，仅作用于本表。
+  % \smalltabletext
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    \tablehead{轮次} & \tablehead{导师用时（秒）} & \tablehead{学生余时（秒）} & \tablehead{掌声响起时} \\
+    \midrule
+    第一轮           &                          0 &                        180 & 学生刚好讲完           \\
+    第二轮           &                         60 &                        120 & 学生正在解释横轴       \\
+    第三轮           &                        180 &                          0 & 导师刚说完“有请”       \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+第二轮亮灯时，幻灯片上竖着两根柱子。横轴我讲明白了，纵轴还没来得及讲。评委在意见栏写：“两组间存在明显的高矮差异。”这句评语没有一个字需要纵轴。我把它原样保留，作为现有讲解已经取得的成果。
+
+第三轮是表~\ref{tab:trials} 中资料最齐全的一轮。雷欧念完“下面有请”，右手递出话筒。红灯亮。第一排带头鼓掌。他又用同一只手接回话筒，说“感谢赛罗同学的精彩汇报”。慢放到八分之一速，话筒在我们两只手之间有六帧同时受力。我要求至少给我算六帧。秘书戴上耳机听了两遍：“算你持有过。发言还得另外举证。”
+
+\section{排除一种对学生有利的解释}
+有人提出，或许我的讲稿早已烂熟于心，第三轮采用了默述。雷欧对此相当重视。他让我当场背第三页的第一句。我说第三页是图。他说那是第二页。默述假说就此撤回。
+
+% 结论与展望：概括自己的主要成果或新见解，区分本人、导师及他人的贡献；“首次”“领先”等判断须有充分证据。
+% 说明成果的学术意义和实践价值，据此提出后续研究方向或建议，并评估应用前景与社会影响。
+\chapter{结论与设备归还}
+\begingroup\templateproseindent
+\section{把三分钟还给谁}
+秘书把录像停在我伸手接话筒的那一帧。画面里，雷欧的嘴还张着，我的灯已经红了。她把三个时刻抄在同一张纸上，见图~\ref{fig:marks}。
+
+\begin{figure}[htbp]
+  \centering
+  % 此处用 tabular 绘制示意图。换成图片时，可用下一行替换整个 tabular 环境，并改成实际图片路径。
+  % \includegraphics[width=.8\linewidth]{figures/result.pdf}
+  % 图题放在图下方，正文用图~\ref{fig:marks} 引用。
+  \begin{tabular}{@{}r@{\quad}c@{\quad}c@{\quad}c@{}}
+                   & 进门 & 导师说“有请” & 首次闪红 \\
+    背心读数（秒） &  0   &     180      &   180    \\
+      学生已讲字数 &  0   &      0       &    0
+  \end{tabular}
+  \bicaption{第三轮的三个录像标记，后两项落在同一秒}{Three video marks in trial three; the last two coincide}\label{fig:marks}
+\end{figure}
+
+照图~\ref{fig:marks} 标出的时刻向前倒，录像最有用的地方在门口。先是左脚跨线，胸灯变绿，然后我才伸手把门扶住，请导师先进。论文开题时雷欧说，做研究要善于找到别人忽略的第一步。现在找到了，是左脚。
+
+答辩规程上写：“自学生开始陈述起计时。”背心说明书上写：“进入场地后自动计时。”我把两句话并排放在幻灯片上。两边的三分钟都挺准，差额恰好够雷欧讲完我的个人履历。式~\eqref{eq:time} 只适用于这件训练背心和本次进场安排。评委提议增加一名学生扩大样本，当天排在我后面的同学当即把外套拉链拉到了下巴。
+
+最后一轮，秘书用手机秒表，在我说出第一个字时按下开始键。雷欧照旧介绍了我三分钟。这回我顶着红灯又讲了整整三分钟。老师们一开始还把手举在胸前，过了一会儿，见我已经讲到了纵轴，只好各自把手放回桌面。第二轮写评语的那位老师低头在纸上补了一个单位。
+
+\section{归还手续}
+散会后我去器材科销账。管理员对着单子念：“训练背心，一件；感应条，一根；赛罗奥特曼，一台。”前两样我放在柜台上。第三样我们商量了一会儿。签“已归还”，照章我应当留在库房；签“未归还”，雷欧下学期借不了投影仪。
+
+最后管理员用红笔把量词“台”改成“人”，把我的名字从设备栏挪到经手人栏，叫我签名。我签完，他翻到背面：“还有一笔。你那天借出去的，到今天才还。”我说我这几天都在写论文。他点头：“那就是续借。导师签个字。”
+
+\par\endgroup
+% 引用他人成果时在引用处标明出处。核对每条引文都能对应到 references.bib 中的来源，并列入文后书目。
+% 引文按 GB/T 7714—2005 著录。采用著者–出版年制时，核对文献表是否按著者字顺、出版年排列。
+\bibliography{references}
+
+% 可选附录：收录不便放入正文的重要原始数据、详细推导、程序及说明、复杂图表或设计图纸，篇幅一般不超过正文。
+% 花括号内填附录标题；无附录时删除整个 appendix 环境即可。
+\begin{appendix}{第三轮答辩记录表节录}
+  \noindent 学生姓名：赛罗奥特曼\par
+  \noindent 导师姓名：雷欧奥特曼\par
+  \noindent 陈述摘要：\underline{\hspace{16em}}\par
+  \noindent 记录员说明：此栏系如实填写。\par
+
+  \bigskip
+  \noindent 委员提问：你个人对这项研究最大的贡献是什么？\par
+  \noindent 学生作答：提供了唯一一台愿意签字的设备。\par
+  \noindent 记录员说明：以上问答发生在陈述结束后，不计入陈述用时。\par
+
+  \bigskip
+  \noindent 导师意见：同意续借。用途一栏请填写“参加毕业典礼”。\par
+\end{appendix}
+
+% 可选成果目录：列出本科期间与本论文相关的已发表论文、经鉴定的技术成果或发明专利。启用时取消下面三行的注释。
+% \begin{achievements}
+%     作者、成果题名、刊物或获奖名称、年份。
+% \end{achievements}
+% 致谢一般在 500 字以内。诚恳、如实地感谢导师、直接提供帮助的个人和单位，并注明资助项目。
+\begin{acknowledgements}
+  感谢导师雷欧奥特曼。他指导我完成选题、彩排和论文，也亲自提供了式~\eqref{eq:time} 右端唯一可以调整的量。交稿前他送来一份改短的介绍词，全文六个字：“赛罗，你自己说。”我掐了表，一秒半。那是一段我很想还给他的时间。
+
+  感谢答辩秘书。毕业典礼那天，她在礼堂门口拉住我。我以为还要签字，她摊开手，掌心是两节崭新的七号电池。“今天你坐底下。”她说。
+\end{acknowledgements}
+% 提交前核对：目录各级标题须与正文一致；导师及答辩小组在答辩前完成规范审查。
+% 纸质归档共八项：①任务书；②开题报告；③中期检查表；④毕业论文（设计）；⑤指导教师审查意见表；
+% ⑥评阅教师评阅意见表；⑦答辩记录和综合评定成绩表；⑧简洁版查重报告。
+\end{document}
