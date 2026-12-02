@@ -1,17 +1,14 @@
-% 南京农业大学本科论文模板。填写论文信息、选择版式和编写正文的示例见 main.tex。
+% 南京农业大学本科论文模板。填写论文信息和编写正文的示例见 main.tex。
 % 调整版式时，可在本文件中搜索“封面”“页眉页脚”“目录”“图表”或“参考文献”定位定义。
 % 名称中带 njau@ 的命令供类内部调用。正文使用 \njausetup、\makecover、\bicaption 等公开命令。
 %
 % ── 类选项与编译引擎 ──
-% 默认采用打印版式和顺序编码引用。written 切换版式，authoryear 切换著者–出版年引用。
-% 两项可合用，写作 \documentclass[written,authoryear]{njau-thesis}。
+% 默认采用顺序编码引用，authoryear 切换著者–出版年引用。
 \NeedsTeXFormat{LaTeX2e}[2021-11-15]
 \ProvidesClass{njau-thesis}[2026/12/01 NJAU undergraduate thesis in natural sciences]
-\newif\ifnjau@written
 \newif\ifnjau@authoryear
-\DeclareOption{written}{\njau@writtentrue}
 \DeclareOption{authoryear}{\njau@authoryeartrue}
-\DeclareOption*{\ClassError{njau-thesis}{Unknown option `\CurrentOption'}{Use written or authoryear.}}
+\DeclareOption*{\ClassError{njau-thesis}{Unknown option `\CurrentOption'}{Omit class options or use authoryear.}}
 \ProcessOptions\relax
 \RequirePackage{iftex}
 \RequireXeTeX
@@ -22,6 +19,7 @@
 \RequirePackage[a4paper,papersize={595.32bp,841.92bp},layoutsize={595.30bp,841.90bp},left=56.70bp,right=56.70bp,top=56.70bp,bottom=56.70bp,bindingoffset=14.20bp]{geometry}
 \RequirePackage{graphicx,eso-pic,amsmath,fixcmex,booktabs,caption}
 \RequirePackage{gbt7714}
+\RequirePackage{ragged2e}
 \RequirePackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
 \setmainfont{Times New Roman}[Ligatures=TeX]
 \setCJKmainfont{SimSun}[AutoFakeBold=2.0,ItalicFont=KaiTi]
@@ -37,10 +35,7 @@
 \normalsize
 \setlength\parindent{24bp}
 \setlength\parskip{0pt}
-% \topskip 控制版心顶端到首行基线的距离。打印版另收短正文区，以匹配原稿分页。
-\ifnjau@written\setlength\topskip{16bp}\else
-  \setlength\topskip{27.30bp}\addtolength\textheight{-17.75bp}%
-\fi
+\setlength\topskip{27.30bp}\addtolength\textheight{-17.75bp}
 \raggedbottom
 \pagestyle{empty}
 % ── 页眉页脚与页面坐标 ──
@@ -49,15 +44,10 @@
 \newcount\njau@running
 \newcommand\njau@put[3]{\put(#1,-#2){#3}}
 \newcommand\njau@center[3]{\njau@put{#1}{#2}{\makebox[0pt][c]{#3}}}
-% 下面三项分别定位页眉文字基线、横线和页码基线。written 有独立的一组纵坐标。
-\def\njau@headbase{51.60bp}
-\def\njau@rulebase{55.86bp}
-\def\njau@footbase{780.06bp}
-\ifnjau@written
-  \def\njau@headbase{23.28bp}
-  \def\njau@rulebase{27.54bp}
-  \def\njau@footbase{815.52bp}
-\fi
+% 页眉、页脚距纸边各 5 mm；以下坐标分别定位文字基线、横线和页码基线。
+\def\njau@headbase{23.28bp}
+\def\njau@rulebase{27.54bp}
+\def\njau@footbase{815.52bp}
 \AddToShipoutPictureFG{\AtPageUpperLeft{%
     \ifnum\njau@running>0\relax
       \njau@center{304.80bp}{\njau@footbase}{{\normalfont\njau@size{9}\thepage}}%
@@ -174,7 +164,7 @@
 % 两项声明共用一页。\njau@statement 取首行基线 y 和声明正文，正文在版心宽度内自动换行。
 % 日期栏的最后两个参数为“年”前留白和“月”“日”前留白；声明上、下两行的填写位置不同。
 \newcommand\njau@statement[2]{\njau@put{70.92bp}{#1bp}{\vtop{%
-      \hsize=\textwidth\parindent=27bp\relax\njau@size{12}#2\par}}}
+      \hsize=\textwidth\njau@size{12}\parindent=2em\relax#2\par}}}
 \newcommand\njau@signdate[4]{\njau@put{#1bp}{#2bp}{日期：\hspace{#3bp}年\hspace{#4bp}月\hspace{#4bp}日}}
 \newcommand\makedeclaration{\hypersetup{pageanchor=false}\njau@formpage{{\normalfont\njau@size{12}%
     \njau@center{304.8bp}{104bp}{{\njauhei\njau@size{18}南京农业大学本科生毕业论文（设计）原创性声明}}%
@@ -191,15 +181,15 @@
 \newcommand\njau@line[2]{\begingroup\centering\parindent=0pt\xeCJKsetup{PunctStyle=plain}\normalfont#1#2\par\endgroup}
 \def\njau@regularoffset{31.30bp}
 \def\njau@shortoffset{13.30bp}
-\ifnjau@written\def\njau@regularoffset{20.02bp}\def\njau@shortoffset{2.02bp}\fi
 \let\njau@staroffset\njau@regularoffset
 \newcommand\njau@chapterline[2]{\njau@start{#1}\njau@line{\njau@size{16}\njauhei}{#2}\nobreak\vskip18bp}
-% ctexset 管理章名和节标题样式。每章的节号显示为 1、2……，下一级显示为 1.1、1.2……。
+% 节和小节均带阿拉伯数字章号，如 2.1 和 2.1.1。
 \ctexset{chapter={name={第,章},number=\chinese{chapter},afterindent=true,pagestyle=empty},
   section={format=\normalfont\raggedright\njau@size{14}\njauhei,aftername=\hspace{.5em},beforeskip=1sp,afterskip=1sp,afterindent=true,fixskip=false},
   subsection={format=\normalfont\raggedright\njau@size{12},aftername=\hspace{.5em},beforeskip=1sp,afterskip=1sp,afterindent=true,fixskip=false}}
-\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesection{\arabic{chapter}.\arabic{section}}
 \renewcommand\thesubsection{\thesection.\arabic{subsection}}
+\AddToHook{cmd/@makefntext/before}{\normalfont\CJKfamily{\CJKrmdefault}\zihao{-5}\justifying}
 \renewcommand\@makechapterhead[1]{\njau@chapterline{\ifnum\value{chapter}=1 \njau@shortoffset\else\njau@regularoffset\fi}{\CTEXthechapter\hspace{.5em}#1}}
 \renewcommand\@makeschapterhead[1]{\njau@chapterline{\njau@staroffset}{#1}}
 % 两个深度分别控制目录收录层级与正文编号层级，2 表示到 \subsection。目录页码从小写 i 起排。
@@ -227,22 +217,25 @@
 \newcommand\njau@abstract[5]{%
   \njau@start{#1}\njau@line{#2}{#3}\nobreak\vskip#5\relax
   \njau@line{\njau@size{16}#4}{\njau@abstitle}\nobreak\vskip18bp
-  \parindent=27bp\relax}
+  \parindent=2em\relax}
 % 中文摘要从大写 I 起排，英文摘要沿用该编号。各环境内的 \keywords 负责本语言的标签、间距和分隔符。
 \newenvironment{cnabstract}{\clearpage\hypersetup{pageanchor=true}\pagenumbering{Roman}\njau@running=1\relax
   \phantomsection\addcontentsline{toc}{chapter}{\njau@spacedabstract}%
   \def\njau@abstitle{\njau@spacedabstract}%
   \njau@abstract{22.12bp}{\njau@size{18}\njauhei}{\njau@value{title}}{\njauhei}{25.26bp}%
   \def\keywords##1{\par\nobreak\vskip20bp\noindent{\njau@size{14}\njauhei 关键词：}\njau@keywords{；}{##1}\par}\ignorespaces}{\par\clearpage}
-% 英文论文题名自动转大写。ABSTRACT 默认 16bp，written 模式下为 14bp。
-\newenvironment{enabstract}{\clearpage\njau@running=1\relax
+% 参考模板的 ABSTRACT 标题用三号，撰写规范要求四号；须显式填写 [3] 或 [4]。
+\NewDocumentEnvironment{enabstract}{r[]}{\clearpage\njau@running=1\relax
   \phantomsection\addcontentsline{toc}{chapter}{ABSTRACT}\def\njau@abstitle{ABSTRACT}%
-  \njau@abstract{19.97bp}{\njau@size{16}\bfseries}{\MakeUppercase{\njau@value{title-en}}}{\ifnjau@written\njau@size{14}\fi\bfseries}{24.07bp}%
+  \def\njau@choice{#1}\def\njau@three{3}\def\njau@four{4}%
+  \ifx\njau@choice\njau@three\def\njau@abstractsize{16}\else
+    \def\njau@abstractsize{14}\ifx\njau@choice\njau@four\else
+      \ClassError{njau-thesis}{Invalid enabstract size `#1'}{Use [3] or [4].}\fi\fi
+  \njau@abstract{19.97bp}{\njau@size{16}\bfseries}{\MakeUppercase{\njau@value{title-en}}}{\njau@size{\njau@abstractsize}\bfseries}{24.07bp}%
   \def\keywords##1{\par\nobreak\vskip40bp\noindent{\njau@size{14}\bfseries KEY WORDS: }\njau@keywords{; }{##1}\par}\ignorespaces}{\par\clearpage}
 % 在首章前调用 \mainmatter，将页码重置为阿拉伯数字 1，并启用正文页眉。
 \newcommand\mainmatter{\clearpage\pagenumbering{arabic}\njau@running=2\relax}
-% Word 正文示例混用 480 与 540 twip 首行缩进。结论和文后说明段使用后者；written 版仍用两个汉字宽。
-\newcommand\templateproseindent{\ifnjau@written\setlength\parindent{24bp}\else\setlength\parindent{27bp}\fi}
+\newcommand\templateproseindent{\setlength\parindent{2em}}
 % ── 图表、公式与双语题注 ──
 % 图、表、公式均用“章号-序号”，各自独立计数。\ref 读取这里定义的编号格式。
 \renewcommand\thefigure{\arabic{chapter}-\arabic{figure}}
@@ -269,10 +262,10 @@
 \newcommand\njau@backhead[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
 \renewcommand\bibname{参考文献}
 \renewcommand\bibsection{\njau@backhead{\bibname}}
-% 条目用 10.5bp 和 24bp 首行缩进。顺序编码模式还为编号及其右侧间距预留宽度。
+% 条目用五号，首行缩进两个字；顺序编码模式另预留编号及其右侧间距。
 \renewcommand\bibfont{\normalfont\njau@size{10.5}%
   \let\njau@bibsetup\@bibsetup
-  \def\@bibsetup##1{\njau@bibsetup{##1}\leftmargin=0pt\itemindent=24bp
+  \def\@bibsetup##1{\njau@bibsetup{##1}\leftmargin=0pt\itemindent=2em
     \ifNAT@numbers\labelsep=2.625bp\advance\itemindent by\labelwidth\advance\itemindent by\labelsep\fi}}
 \setlength\bibsep{0pt}
 % 新旧 gbt7714 的 .bst 文件命名不同。根据 \gbtsetup 是否存在选择文件名，再按 authoryear 选择引用制式。

@@ -2,10 +2,8 @@
 % 农、理、工科毕业论文一般不少于 1.5 万字；毕业设计的字数由导师和学院（系）把关。院系另有规定时，以院系规定为准。
 % 论文原则上用规范简化汉字撰写。因专业或课题需要改用其他语言，应在开题前向学院申请，获批后报教务处备案。
 % 在本文件所在目录运行 latexmk -xelatex main.tex，目录、文献和交叉引用会一并更新。
-% 默认采用打印版式和顺序编码引用。若需切换，以下三行任选一行替换当前的 \documentclass。
-% \documentclass[written]{njau-thesis}            % 采用书面要求中的页眉、页脚边距和英文摘要标题字号
+% 默认采用顺序编码引用。需要著者–出版年引用时，使用下一行。
 % \documentclass[authoryear]{njau-thesis}         % 文献引用显示著者和出版年
-% \documentclass[written,authoryear]{njau-thesis} % 同时启用两项
 \documentclass{njau-thesis}
 \njausetup{
   % 题目应准确概括核心内容，避免生僻缩写。中文题目一般不宜超过 36 字（含标点），外文题目一般不宜超过 12 个实词。
@@ -21,15 +19,15 @@
   % supervisor 填导师姓名，rank 填职称；日期按年-月-日填写，月和日各占两位。
   supervisor  = {雷欧奥特曼},
   rank        = {格斗之王},
-  date        = {2027-04-01}
+  date        = {2027-02-30}
 }
 \begin{document}
+
 % 以下三行依次生成封面、声明和目录。目录条目及页码取自后面的章节标题。
 \makecover
 % 定稿时，学生和导师须在声明及授权书各自的签名栏亲笔签名、填写日期，不得留空。
 \makedeclaration
-% 2021 年参考模板将目录放在摘要前；试行规范列在英文摘要后。采用后者时，将下一行移到 \end{enabstract} 之后。
-% 调整顺序后还需核对前置页罗马页码的连续性：当前类会在目录和中文摘要起页时分别重置页码。
+% 参考模板将目录放在摘要前；试行规范列在英文摘要后。采用后者时，将下一行移到 \end{enabstract} 之后。
 \tableofcontents
 
 % 中文摘要一般约 400 字，须能独立阅读：简述研究目的、内容、方法、主要成果和结论，不放图表或注释。
@@ -44,7 +42,8 @@
 \end{cnabstract}
 
 % 英文摘要以约 300 个实词为宜；摘要和关键词均与中文对应，英文关键词用小写。
-\begin{enabstract}
+% 参考模板要求 ABSTRACT 排为三号，撰写规范要求四号。请显式选择：[3] 三号或 [4] 四号。
+\begin{enabstract}[3]
   At the first rehearsal of my three-minute thesis defence, the red lamp on my chest came on halfway through the words ``research background.'' The secretary ticked the box marked ``presentation complete.'' I requested a review of the word ``presentation.''
 
   My supervisor introduced me for zero, sixty and one hundred and eighty seconds in three successive trials. That left me one hundred and eighty, one hundred and twenty and zero seconds at the microphone. In the last trial I exceeded my speaking allowance without opening my mouth. Video showed that my training vest started its clock when I entered the room. The examination rules gave me three minutes from my first word. A separate stopwatch settled the matter at the final rehearsal. My supervisor kept his full introduction. I got to use all three minutes. The secretary amended the list of possible causes of an overrun to include ``arrived too early.''
@@ -70,10 +69,10 @@
 \chapter{材料、方法和一摞参考文献}
 \section{镜头高度的文献依据}
 % \cite{wei2014dichan} 引用 references.bib 里同名的条目。合引多条时把键名用半角逗号隔开。
-% 正文中的字、词或短语需要解释时，可在相应位置用 \footnote{说明文字} 作注。
 要复核那半个“究”，录像里得同时看见门槛、我的胸口和雷欧的嘴。手机搁在桌面上试拍了一段，画面正中只有导师的皮带扣，音质倒是很好。我们就在答辩室的还书车里找东西垫手机。
 
-底下先放《地产狂人许家印：恒大帝国成长路线图》\cite{wei2014dichan}和《娃哈哈之父宗庆后：这个首富没有秘密》\cite{zhang2011wahaha}。到这层能看见话筒。再垫《希拉里：为总统而生》\cite{halper2016xilali}和《化作红宝石的心血：哈梅内伊回忆录》\cite{khamenei2023huazuo}，能看见胸灯。第五本《我心我佛》\cite{shi2008woxinwofo}放上去，雷欧的下巴终于入镜。他试着说了句“我简单介绍一下”，画面和声音完全对得上，可以作为证据。
+\subsection{镜头高度校准}
+底下先放《地产狂人许家印：恒大帝国成长路线图》\cite{wei2014dichan}和《娃哈哈之父宗庆后：这个首富没有秘密》\cite{zhang2011wahaha}。到这层能看见话筒。再垫《希拉里：为总统而生》\cite{halper2016xilali}和《化作红宝石的心血：哈梅内伊回忆录》\cite{khamenei2023huazuo}，能看见胸灯\footnote{胸灯指训练背心上的计时指示灯。}。第五本《我心我佛》\cite{shi2008woxinwofo}放上去，雷欧的下巴终于入镜。他试着说了句“我简单介绍一下”，画面和声音完全对得上，可以作为证据。
 
 手机两侧各放一本书作挡块。左边《曼巴精神：科比自传》\cite{bryant2021manba}，右边《邹市明的理财之道》\cite{zou_nd_lical}。第八本《毕福剑的说话之道》\cite{zhang2014bifujian}由雷欧拿着，夹他的发言提纲。秘书来收参考文献使用情况表，我据实填报：“五本垫高，两本防滑，一本延长导师发言。”雷欧借走我的笔，把最后一项改成了“口头交流”。
 
@@ -117,10 +116,9 @@
 \section{排除一种对学生有利的解释}
 有人提出，或许我的讲稿早已烂熟于心，第三轮采用了默述。雷欧对此相当重视。他让我当场背第三页的第一句。我说第三页是图。他说那是第二页。默述假说就此撤回。
 
-% 结论与展望：概括自己的主要成果或新见解，区分本人、导师及他人的贡献；“首次”“领先”等判断须有充分证据。
+% 结论与展望：概括自己的主要成果或新见解，区分本人、导师及他人的贡献。
 % 说明成果的学术意义和实践价值，据此提出后续研究方向或建议，并评估应用前景与社会影响。
 \chapter{结论与设备归还}
-\begingroup\templateproseindent
 \section{把三分钟还给谁}
 秘书把录像停在我伸手接话筒的那一帧。画面里，雷欧的嘴还张着，我的灯已经红了。她把三个时刻抄在同一张纸上，见图~\ref{fig:marks}。
 
@@ -148,7 +146,6 @@
 
 最后管理员用红笔把量词“台”改成“人”，把我的名字从设备栏挪到经手人栏，叫我签名。我签完，他翻到背面：“还有一笔。你那天借出去的，到今天才还。”我说我这几天都在写论文。他点头：“那就是续借。导师签个字。”
 
-\par\endgroup
 % 引用他人成果时在引用处标明出处。核对每条引文都能对应到 references.bib 中的来源，并列入文后书目。
 % 引文按 GB/T 7714—2005 著录。采用著者–出版年制时，核对文献表是否按著者字顺、出版年排列。
 \bibliography{references}
@@ -180,7 +177,5 @@
 
   感谢答辩秘书。毕业典礼那天，她在礼堂门口拉住我。我以为还要签字，她摊开手，掌心是两节崭新的七号电池。“今天你坐底下。”她说。
 \end{acknowledgements}
-% 提交前核对：目录各级标题须与正文一致；导师及答辩小组在答辩前完成规范审查。
-% 纸质归档共八项：①任务书；②开题报告；③中期检查表；④毕业论文（设计）；⑤指导教师审查意见表；
-% ⑥评阅教师评阅意见表；⑦答辩记录和综合评定成绩表；⑧简洁版查重报告。
+
 \end{document}
